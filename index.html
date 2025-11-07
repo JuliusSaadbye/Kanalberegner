@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kanalberegner</title>
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png" />
   <style>
     :root {
       --primary: #4e618f;
@@ -14,103 +14,57 @@
       --text: #212529;
       --input-bg: #eef3f7;
       --result-bg: #f1f3f5;
+      --danger: #c0392b;
     }
     * { box-sizing: border-box; }
     body {
-        margin: 0;
-        padding: 0.5rem;
-        background: var(--bg);
-        font-family: 'Segoe UI', sans-serif;
-        color: var(--text);
-        line-height: 1.3;
+      margin: 0;
+      padding: 0.5rem;
+      background: var(--bg);
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.35;
     }
     .container {
-        max-width: 800px;
-        margin: 0 auto;
-        background: var(--card);
-        border-radius: 8px;
-        padding: 0.75rem;
-        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 0.9rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.06);
     }
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .header img {
-      width: 48px;
-      height: auto;
-    }
-    .header h1 {
-      flex: 1;
-      text-align: center;
-      margin-right: 48px;
-    }
-    h1 {
-        color: var(--primary);
-        font-size: 2rem;
-        margin: 0;
-    }
-    .section {
-      margin-bottom: 0.75rem;
-    }
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+    .header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .header img { width: 48px; height: 48px; object-fit: contain; }
+    .header h1 { flex: 1; text-align: center; margin-right: 48px; color: var(--primary); font-size: 1.8rem; }
+    .section { margin-bottom: 0.8rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 0.65rem; }
     .button {
-      padding: 0.5rem;
-      flex: 1;
-      min-width: 120px;
+      padding: 0.55rem 0.6rem;
+      flex: 1; min-width: 140px;
       border: 2px solid var(--primary);
-      border-radius: 8px;
-      background: white;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      border-radius: 10px;
+      background: #fff; text-align: center; cursor: pointer; transition: .2s ease;
+      user-select: none;
     }
-    .button:hover, .button.active {
-      background: var(--primary);
-      color: white;
-    }
-    label {
-      font-weight: 500;
-      display: block;
-      margin-top: 0.5rem;
-    }
+    .button:hover, .button.active { background: var(--primary); color: #fff; }
+    label { font-weight: 600; display: block; margin-top: 0.45rem; }
+    .hint { font-size: .85rem; opacity: .7; margin-top: .15rem; }
     input {
-      padding: 0.6rem;
-      width: 100%;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
+      padding: 0.65rem; width: 100%; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--input-bg);
+      transition: border-color .15s ease;
     }
-    input:read-only {
-      background: var(--result-bg);
-      border-style: dashed;
-    }
-    .result-block {
-      margin-top: 0.5rem;
-      background: var(--result-bg);
-      padding: 0.75rem;
-      border-left: 4px solid var(--primary);
-      border-radius: 6px;
-    }
-    .input-row {
-      display: flex;
-      gap: 1rem;
-    }
-    .input-col {
-      flex: 1;
-    }
+    input:read-only { background: var(--result-bg); border-style: dashed; }
+    .result-block { margin-top: 0.5rem; background: var(--result-bg); padding: 0.75rem; border-left: 4px solid var(--primary); border-radius: 8px; }
+    .input-row { display: flex; gap: 0.8rem; }
+    .input-col { flex: 1; }
+    .pill { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); font-size: .85rem; margin-right: .5rem; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <img src="Logo-500x500.png" alt="Logo">
+      <img src="Logo-500x500.png" alt="Logo" />
       <h1>JUGS Kanalberegner</h1>
     </div>
 
@@ -151,7 +105,8 @@
 
     <div class="section">
       <label id="input-label">Indtast værdi</label>
-      <input type="number" id="input-param" />
+      <input type="text" id="input-param" placeholder="fx 1000, 500+250, 1000/3.6, (800+400)/2" />
+      <div class="hint">Du kan skrive regneudtryk med + − × ÷ og parenteser. Komma accepteres (omdannes til punktum).</div>
     </div>
 
     <div class="section">
@@ -168,20 +123,32 @@
       <div class="result-block" id="result-v" style="display:none;">⮕ Hastighed: <span id="v-out"></span> m/s</div>
       <div class="result-block" id="result-dp" style="display:none;">⭳ Tryktab: <span id="dp-out"></span> Pa/m</div>
     </div>
+
+    <div class="section">
+      <strong>Temperatur & Effekt</strong>
+      <div class="input-row">
+        <div class="input-col">
+          <label for="tInd">Tilluft temperatur (°C)</label>
+          <input type="number" id="tInd" step="0.1" />
+        </div>
+        <div class="input-col">
+          <label for="tRum">Rum temperatur (°C)</label>
+          <input type="number" id="tRum" step="0.1" />
+        </div>
+      </div>
+      <div class="result-block" id="result-P" style="display:none;">
+        <span class="pill" id="mode-pill">❄️ Køleeffekt</span>
+        <span id="P-out"></span>
+        <small id="P-note" style="display:block;opacity:.75;margin-top:.25rem;">
+          Antagelser: ρ = 1,2 kg/m³, c<sub>p</sub> = 1,005 kJ/(kg·K). Formel: P ≈ 0,335 · q · (T<sub>rum</sub> − T<sub>tilluft</sub>)
+        </small>
+      </div>
+    </div>
   </div>
 
   <script>
-    const btns = {
-      rekt: document.getElementById('btn-rekt'),
-      circ: document.getElementById('btn-circ'),
-      v: document.getElementById('btn-v'),
-      q: document.getElementById('btn-q'),
-      dp: document.getElementById('btn-dp')
-    };
-    const dims = {
-      rekt: document.getElementById('dim-rekt'),
-      circ: document.getElementById('dim-circ')
-    };
+    const btns = { rekt: document.getElementById('btn-rekt'), circ: document.getElementById('btn-circ'), v: document.getElementById('btn-v'), q: document.getElementById('btn-q'), dp: document.getElementById('btn-dp') };
+    const dims = { rekt: document.getElementById('dim-rekt'), circ: document.getElementById('dim-circ') };
     const a = document.getElementById('a');
     const b = document.getElementById('b');
     const d = document.getElementById('d');
@@ -196,7 +163,11 @@
     const resQ = document.getElementById('result-q');
     const resV = document.getElementById('result-v');
     const resDP = document.getElementById('result-dp');
-
+    const tInd = document.getElementById('tInd');
+    const tRum = document.getElementById('tRum');
+    const resP = document.getElementById('result-P');
+    const POut = document.getElementById('P-out');
+    const modePill = document.getElementById('mode-pill');
     let kanalform = null;
     let param = null;
 
@@ -207,46 +178,25 @@
       return value;
     }
 
-    btns.rekt.onclick = () => {
-      kanalform = toggleButton(btns.rekt, [btns.rekt, btns.circ], kanalform === 'rekt' ? null : 'rekt');
-      dims.rekt.style.display = kanalform === 'rekt' ? 'block' : 'none';
-      dims.circ.style.display = 'none';
-      hdBlock.style.display = kanalform === 'rekt' ? 'block' : 'none';
-      calculate();
-    };
+    btns.rekt.onclick = () => { kanalform = toggleButton(btns.rekt, [btns.rekt, btns.circ], kanalform === 'rekt' ? null : 'rekt'); dims.rekt.style.display = kanalform === 'rekt' ? 'block' : 'none'; dims.circ.style.display = 'none'; hdBlock.style.display = kanalform === 'rekt' ? 'block' : 'none'; calculate(); };
+    btns.circ.onclick = () => { kanalform = toggleButton(btns.circ, [btns.rekt, btns.circ], kanalform === 'circ' ? null : 'circ'); dims.rekt.style.display = 'none'; dims.circ.style.display = kanalform === 'circ' ? 'block' : 'none'; hdBlock.style.display = 'none'; calculate(); };
+    btns.v.onclick = () => { param = toggleButton(btns.v, [btns.v, btns.q, btns.dp], param === 'v' ? null : 'v'); inputLabel.innerText = 'Indtast Hastighed (m/s)'; updateResultFields(); };
+    btns.q.onclick = () => { param = toggleButton(btns.q, [btns.v, btns.q, btns.dp], param === 'q' ? null : 'q'); inputLabel.innerText = 'Indtast Luftmængde (m³/h)'; updateResultFields(); };
+    btns.dp.onclick = () => { param = toggleButton(btns.dp, [btns.v, btns.q, btns.dp], param === 'dp' ? null : 'dp'); inputLabel.innerText = 'Indtast Tryktab (Pa/m)'; updateResultFields(); };
 
-    btns.circ.onclick = () => {
-      kanalform = toggleButton(btns.circ, [btns.rekt, btns.circ], kanalform === 'circ' ? null : 'circ');
-      dims.rekt.style.display = 'none';
-      dims.circ.style.display = kanalform === 'circ' ? 'block' : 'none';
-      hdBlock.style.display = 'none';
-      calculate();
-    };
-
-    btns.v.onclick = () => {
-      param = toggleButton(btns.v, [btns.v, btns.q, btns.dp], param === 'v' ? null : 'v');
-      inputLabel.innerText = 'Indtast Hastighed (m/s)';
-      updateResultFields();
-    };
-
-    btns.q.onclick = () => {
-      param = toggleButton(btns.q, [btns.v, btns.q, btns.dp], param === 'q' ? null : 'q');
-      inputLabel.innerText = 'Indtast Luftmængde (m³/h)';
-      updateResultFields();
-    };
-
-    btns.dp.onclick = () => {
-      param = toggleButton(btns.dp, [btns.v, btns.q, btns.dp], param === 'dp' ? null : 'dp');
-      inputLabel.innerText = 'Indtast Tryktab (Pa/m)';
-      updateResultFields();
-    };
+    function safeEval(expr) {
+      if (typeof expr !== 'string') return NaN;
+      const normalized = expr.replace(/,/g, '.').replace(/\s+/g, '');
+      const cleaned = normalized.replace(/[^0-9+\-*/().]/g, '');
+      try { const val = Function('"use strict"; return (' + cleaned + ')')(); return typeof val === 'number' && isFinite(val) ? val : NaN; } catch { return NaN; }
+    }
 
     document.querySelectorAll('input').forEach(el => el.addEventListener('input', calculate));
 
     function updateResultFields() {
-      resQ.style.display = param === 'v' || param === 'dp' ? 'block' : 'none';
-      resV.style.display = param === 'q' || param === 'dp' ? 'block' : 'none';
-      resDP.style.display = param === 'v' || param === 'q' ? 'block' : 'none';
+      resQ.style.display = (param === 'v' || param === 'dp') ? 'block' : 'none';
+      resV.style.display = (param === 'q' || param === 'dp') ? 'block' : 'none';
+      resDP.style.display = (param === 'v' || param === 'q') ? 'block' : 'none';
       calculate();
     }
 
@@ -263,41 +213,70 @@
       } else if (kanalform === 'circ' && dVal > 0) {
         A = Math.PI * Math.pow(dVal / 1000, 2) / 4;
         HD = dVal;
+        hd.value = '';
+      } else {
+        hd.value = '';
       }
 
       areal.value = A ? A.toFixed(4) : '';
+      const val = safeEval(inputParam.value);
+      if (inputParam.value && isNaN(val)) inputParam.style.borderColor = 'var(--danger)'; else inputParam.style.borderColor = '';
 
-      const val = parseFloat(inputParam.value);
-      if (!val || A === 0 || HD === 0 || !param) return;
+      let q = 0, v = 0, dp = 0;
 
-      let v = 0;
-      if (param === 'v') v = val;
-      if (param === 'q') v = val / (A * 3600);
-      if (param === 'dp') v = solveVFromDP(val, HD);
+      // 1) Hvis brugeren har valgt q og indtastet værdi, har vi q uanset geometri
+      if (param === 'q' && isFinite(val)) {
+        q = val; // m³/h
+      }
 
-      const q = v * A * 3600;
-      const dp = calcDP(v, HD);
+      // 2) Kun hvis geometri er kendt kan vi beregne v, dp og (alternativ) q
+      if (param && A > 0 && isFinite(val)) {
+        if (param === 'v') v = val;
+        if (param === 'q') v = val / (A * 3600);
+        if (param === 'dp') v = solveVFromDP(val, HD);
+        q = v * A * 3600;             // overskriver q, hvis geometri tillader beregning
+        dp = calcDP(v, HD);
+        vOut.innerText = v.toFixed(2);
+        qOut.innerText = q.toFixed(1);
+        dpOut.innerText = dp.toFixed(3);
+      } else {
+        // ryd visningerne for de geometri-afhængige outputs
+        vOut.innerText = '';
+        dpOut.innerText = '';
+        // qOut vises i UI kun når param !== 'q', så vi lader den være tom her.
+      }
 
-      vOut.innerText = v.toFixed(2);
-      qOut.innerText = q.toFixed(1);
-      dpOut.innerText = dp.toFixed(3);
+      // 3) Effektberegning – kræver kun q (uanset geometri) og to temperaturer
+      const tIndVal = parseFloat(tInd.value);
+      const tRumVal = parseFloat(tRum.value);
+      const tempsOK = isFinite(tIndVal) && isFinite(tRumVal);
+      if (tempsOK && q > 0) {
+        const dT = (tRumVal - tIndVal); // >0: køl, <0: varm
+        const W = 0.335 * q * dT;       // W ≈ 0.335 · q[m³/h] · ΔT[K]
+        if (dT > 1e-4) modePill.textContent = '❄️ Køleeffekt';
+        else if (dT < -1e-4) modePill.textContent = '🔥 Varmeeffekt';
+        else modePill.textContent = '⏸ Ingen effekt';
+        POut.textContent = `${Math.round(Math.abs(W))} W  (ΔT = ${dT.toFixed(1)} K, q = ${q.toFixed(0)} m³/h)`;
+        resP.style.display = 'block';
+      } else {
+        resP.style.display = 'none';
+      }
     }
 
     function calcDP(v, hd) {
-      const d = hd / 1000;
-      const rho = 1.205;
-      const nu = 15.11;
+      const d = hd / 1000;     // m
+      const nu = 15.11;        // ~1.511e-5 m²/s skaleringskonstant som i din opr. model
       const dp_m = ((1 / Math.pow(Math.log10(0.143 * ((d * v / nu) * 1000000)), 2)) * 0.31) / d * (1.2 * v * v / 2);
-      return dp_m
+      return dp_m;
     }
 
     function solveVFromDP(dpTarget, hd) {
-      const d = hd / 1000;
       let v = 0.1;
-      for (let i = 0; i < 200; i++) {
+      for (let i = 0; i < 400; i++) {
         const dp = calcDP(v, hd);
-        if (Math.abs(dp - dpTarget) < 0.1) break;
-        v += 0.05;
+        if (Math.abs(dp - dpTarget) < 0.05) break;
+        v += (dp < dpTarget ? 0.05 : -0.05);
+        if (v <= 0) v = 0.01;
       }
       return v;
     }
